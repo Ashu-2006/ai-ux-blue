@@ -1,0 +1,38 @@
+# Graphify exclusions for this repo.
+#
+# .gitignore already excludes node_modules, dist, .vercel, .claude/, .agents/,
+# *.log, .env*, tsconfig.tsbuildinfo, skills-lock.json and components.json.
+# Graphify honours .gitignore automatically, so this file only adds the gaps.
+
+# Never index the graph's own output directory.
+graphify-out/
+
+# Binary/static assets. tree-sitter ignores these on the code pass anyway, but
+# images are a *supported semantic input* -- left in, a model pass would read
+# ~130 SVGs and ~50 PNGs and bill you for it to learn nothing.
+# Flip this block off if you later want the image pass.
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.eot
+*.mp3
+*.mp4
+
+# Lockfile: one large JSON object, zero call edges. Pure noise in a code graph.
+package-lock.json
+
+# Docs are the *only* thing that justifies the semantic pass (it needs an API
+# key and costs tokens per file). Excluded so the first build stays code-only
+# and free. Remove this line when you deliberately enable a backend.
+docs/
+*.md
+!README.md
+!CONTRIBUTING.md
